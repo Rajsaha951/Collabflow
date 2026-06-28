@@ -1,4 +1,4 @@
-# CollabFlow 🚀
+# CollabFlow 
 
 A real-time collaborative workspace that enables teams to collaborate through live document editing, shared whiteboards, presence tracking, and AI-assisted productivity workflows.
 
@@ -14,7 +14,7 @@ A real-time collaborative workspace that enables teams to collaborate through li
 * Prometheus metrics and structured logging
 * Dockerized deployment
 
-## 🛠 Tech Stack
+## Tech Stack
 
 Frontend: React, Tailwind CSS, Socket.IO Client
 Backend:node.js,Express.js, MongoDB, Socket.IO, JWT
@@ -22,7 +22,7 @@ AI:Google Gemini API
 DevOps & Monitoring: Docker,  Winston
 Testing:k6,Artillery
 
-## 🏗 Architecture
+##  Architecture
 
 Controllers → Services → Repositories → MongoDB
                 │
@@ -30,14 +30,14 @@ Controllers → Services → Repositories → MongoDB
                 └── Gemini AI Service
 
 
-## 📊 Performance Benchmarks
+##  Performance Benchmarks
 
  Tests
 * API Load Test  - ~99 req/sec, p95 < 10 ms         
 * Auth API Test  - 3000 requests/min, 99.3% success  
 * WebSocket Test - 1600+ virtual users, p95 < 0.5 ms 
 
-## 🔒 Security Features
+## Security Features
 
 * JWT Authentication
 * Helmet Security Middleware
@@ -51,6 +51,7 @@ Controllers → Services → Repositories → MongoDB
 
 
 k6 run tests/load/health-test.js
+
 k6 run tests/load/login-test.js
 
 # WebSocket Testing
