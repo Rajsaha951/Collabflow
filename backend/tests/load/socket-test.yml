@@ -1,0 +1,40 @@
+config:
+  target: "ws://localhost:5000"
+  phases:
+    - duration: 60
+      arrivalRate: 5
+      rampTo: 50
+      name: "Ramp socket users"
+
+scenarios:
+  - engine: socketio
+    socketio:
+      transports: ["websocket"]
+
+      auth:
+        token: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2YTQwYzcwMzlmMDcxNGM1NTNlZDNhNzgiLCJlbWFpbCI6InRlc3RAMTIzLmNvbSIsImlhdCI6MTc4MjYzNzg5MCwiZXhwIjoxNzgyNjM4NzkwfQ.zoStOvTX-iOR75Pw4IH2bcldGWfHea9CbgwGEJQgMdc"
+
+    flow:
+      - emit:
+          channel: "project:join"
+          data:
+            projectId: "test-project"
+
+      - think: 5
+
+      - emit:
+          channel: "editor:typing"
+          data:
+            projectId: "test-project"
+            typing: true
+
+      - think: 2
+
+      - emit:
+          channel: "editor:cursor"
+          data:
+            projectId: "test-project"
+            line: 10
+            column: 20
+
+      - think: 2
